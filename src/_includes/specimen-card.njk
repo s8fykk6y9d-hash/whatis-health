@@ -1,0 +1,26 @@
+{#
+  Specimen Card Component
+  
+  Parameters:
+  - resource: the resource page object
+  - index: the numeric index (1-based)
+  - prefix: "P" for patient, "D" for doctor
+  - section: "patient" or "doctor"
+#}
+<a href="{{ resource.url }}" class="specimen-card">
+  <div class="specimen-card__header">
+    <span class="specimen-card__index specimen-card__index--{{ section }}">
+      {{ prefix }}-{{ index | padIndex(3) }}
+    </span>
+    <span class="specimen-card__indicator specimen-card__indicator--{{ section }}"></span>
+  </div>
+  <div class="specimen-card__body">
+    <h3 class="specimen-card__title">{{ resource.data.title }}</h3>
+    {%- if resource.data.description %}
+    <p class="specimen-card__description">{{ resource.data.description }}</p>
+    {%- endif %}
+  </div>
+  <div class="specimen-card__footer">
+    <span class="specimen-card__link-text">View Resource →</span>
+  </div>
+</a>

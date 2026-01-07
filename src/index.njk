@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: Home
+---
+<div class="container container--wide">
+  <div class="home-intro">
+    <header class="home-intro__header">
+      <p class="home-intro__label">About This Site</p>
+      <h1 class="home-intro__title">What Is Health</h1>
+    </header>
+    <div class="home-intro__body">
+      <p>This site provides evidence-based health information for patients and clinicians. Our resources are designed to support informed decision-making and collaborative care.</p>
+      <p>Browse our <a href="/patient-info/">patient information</a> for accessible guides on common health conditions, or explore our <a href="/doctor-info/">clinician resources</a> for clinical pathways and practice tools.</p>
+    </div>
+  </div>
+
+  {%- if collections.articles.length > 0 %}
+  <section class="home-section">
+    <header class="home-section__header">
+      <h2 class="home-section__title">Recent Articles</h2>
+      <div class="home-section__line"></div>
+    </header>
+    <div class="resource-grid">
+      {%- for article in collections.articles %}
+      {%- if loop.index <= 6 %}
+      <a href="{{ article.url }}" class="specimen-card">
+        <div class="specimen-card__header">
+          <span class="specimen-card__index">{{ article.data.date | formatDate }}</span>
+        </div>
+        <div class="specimen-card__body">
+          <h3 class="specimen-card__title">{{ article.data.title }}</h3>
+          {%- if article.data.description %}
+          <p class="specimen-card__description">{{ article.data.description }}</p>
+          {%- endif %}
+        </div>
+        <div class="specimen-card__footer">
+          <span class="specimen-card__link-text">Read Article →</span>
+        </div>
+      </a>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>

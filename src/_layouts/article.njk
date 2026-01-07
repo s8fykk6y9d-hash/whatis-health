@@ -1,0 +1,30 @@
+---
+layout: base.njk
+---
+<div class="container">
+  <article class="article">
+    <header class="article__header">
+      <div class="article__meta">
+        {%- if date %}
+        <div class="article__meta-item">
+          <span class="article__meta-label">Published</span>
+          <span class="article__meta-value">{{ date | formatDate }}</span>
+        </div>
+        {%- endif %}
+        {%- if category %}
+        <div class="article__meta-item">
+          <span class="article__meta-label">Category</span>
+          <span class="article__meta-value">{{ category }}</span>
+        </div>
+        {%- endif %}
+      </div>
+      <h1 class="article__title">{{ title }}</h1>
+      {%- if description %}
+      <p class="article__description">{{ description }}</p>
+      {%- endif %}
+    </header>
+    <div class="article__body">
+      {{ content | safe }}
+    </div>
+  </article>
+</div>

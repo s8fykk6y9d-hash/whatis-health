@@ -1,0 +1,6 @@
+{
+  "layout": "resource.njk",
+  "type": "resource",
+  "section": "doctor",
+  "permalink": "/doctor-info/{{ page.fileSlug }}/"
+}

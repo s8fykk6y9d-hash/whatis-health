@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Home",
+    "url": "/"
+  },
+  {
+    "label": "Patient Info",
+    "url": "/patient-info/"
+  },
+  {
+    "label": "Doctor Info",
+    "url": "/doctor-info/"
+  }
+]

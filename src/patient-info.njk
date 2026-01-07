@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: Patient Information
+description: Health information and self-management resources for patients
+permalink: /patient-info/
+---
+<div class="container container--wide">
+  <div class="listing">
+    <header class="listing__header">
+      <p class="listing__section-label">Resource Collection</p>
+      <h1 class="listing__title">Patient Information</h1>
+      <p class="listing__description">Evidence-based health information and self-management resources. These guides are designed to help you understand your health conditions and participate actively in your care.</p>
+    </header>
+    <div class="listing__body">
+      {%- if collections.patientResources.length > 0 %}
+      <div class="resource-grid">
+        {%- for resource in collections.patientResources %}
+        {% set index = loop.index %}
+        {% set prefix = "P" %}
+        {% set section = "patient" %}
+        <a href="{{ resource.url }}" class="specimen-card">
+          <div class="specimen-card__header">
+            <span class="specimen-card__index specimen-card__index--{{ section }}">
+              {{ prefix }}-{{ index | padIndex(3) }}
+            </span>
+            <span class="specimen-card__indicator specimen-card__indicator--{{ section }}"></span>
+          </div>
+          <div class="specimen-card__body">
+            <h3 class="specimen-card__title">{{ resource.data.title }}</h3>
+            {%- if resource.data.description %}
+            <p class="specimen-card__description">{{ resource.data.description }}</p>
+            {%- endif %}
+          </div>
+          <div class="specimen-card__footer">
+            <span class="specimen-card__link-text">View Resource →</span>
+          </div>
+        </a>
+        {%- endfor %}
+      </div>
+      {%- else %}
+      <p>No patient resources available yet.</p>
+      {%- endif %}
+    </div>
+  </div>
+</div>
